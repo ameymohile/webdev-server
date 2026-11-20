@@ -43,6 +43,19 @@ export default function UserRoutes(app, db) {
     }
     res.json(updatedUser);
   };
+  const findUsersForCourse = (req, res) => {
+    res.json(dao.findUsersForCourse(req.params.courseId));
+  };
+  const createUser = (req, res) => {
+    res.json(dao.createUser(req.body));
+  };
+  const deleteUser = (req, res) => {
+    dao.deleteUser(req.params.userId);
+    res.sendStatus(200);
+  };
+  app.get("/api/courses/:courseId/users", findUsersForCourse);
+  app.post("/api/users", createUser);
+  app.delete("/api/users/:userId", deleteUser);
   app.post("/api/users/signup", signup);
   app.post("/api/users/signin", signin);
   app.post("/api/users/signout", signout);

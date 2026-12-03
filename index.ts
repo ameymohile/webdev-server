@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import mongoose from "mongoose";
 import cors from "cors";
 import session from "express-session";
 import db from "./Kambaz/Database";
@@ -10,6 +11,11 @@ import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
 import Hello from "./Hello";
 import Lab5 from "./Lab5/index";
+// falls back to local mongo if the env var isn't set
+const CONNECTION_STRING =
+  process.env.DATABASE_CONNECTION_STRING ||
+  "mongodb://127.0.0.1:27017/kambaz";
+await mongoose.connect(CONNECTION_STRING);
 const app = express();
 app.use(cors({
   credentials: true,

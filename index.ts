@@ -40,7 +40,7 @@ UserRoutes(app);
 CourseRoutes(app);
 ModuleRoutes(app);
 AssignmentRoutes(app, db);
-EnrollmentRoutes(app, db);
+EnrollmentRoutes(app);
 Lab5(app);
 Lab6(app);
 Hello(app);

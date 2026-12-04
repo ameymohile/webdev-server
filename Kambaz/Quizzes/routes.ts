@@ -9,6 +9,8 @@ export default function QuizRoutes(app) {
   // students get the questions but not the answers
   const hideAnswers = (quiz) => {
     const copy = quiz.toObject();
+    // they only need to know a code is needed, not what it is
+    copy.accessCode = copy.accessCode ? "required" : "";
     copy.questions = copy.questions.map((q) => ({
       ...q,
       correct: undefined,

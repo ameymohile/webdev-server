@@ -37,6 +37,14 @@ if (process.env.SERVER_ENV !== "development") {
 }
 app.use(session(sessionOptions));
 app.use(express.json());
+// students can look at course content but not change it
+app.use(["/api/courses", "/api/modules", "/api/assignments"], (req, res, next) => {
+  if (req.method !== "GET" && req.session["currentUser"]?.role === "STUDENT") {
+    res.sendStatus(403);
+    return;
+  }
+  next();
+});
 UserRoutes(app);
 CourseRoutes(app);
 ModuleRoutes(app);

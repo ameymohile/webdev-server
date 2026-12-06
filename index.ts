@@ -20,6 +20,8 @@ const CONNECTION_STRING =
   "mongodb://127.0.0.1:27017/kambaz";
 await mongoose.connect(CONNECTION_STRING);
 const app = express();
+// render sits behind a proxy, express needs to trust it for secure cookies
+app.set("trust proxy", 1);
 app.use(cors({
   credentials: true,
   origin: process.env.CLIENT_URL || "http://localhost:3000",

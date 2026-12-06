@@ -43,9 +43,19 @@ if (process.env.SERVER_ENV !== "development") {
 }
 app.use(session(sessionOptions));
 app.use(express.json());
-// students can look at course content but not change it
+// anyone can look at course content, but changing it needs a signed in
+// user who is not a student
 app.use(["/api/courses", "/api/modules", "/api/assignments"], (req, res, next) => {
-  if (req.method !== "GET" && req.session["currentUser"]?.role === "STUDENT") {
+  if (req.method === "GET") {
+    next();
+    return;
+  }
+  const currentUser = req.session["currentUser"];
+  if (!currentUser) {
+    res.sendStatus(401);
+    return;
+  }
+  if (currentUser.role === "STUDENT") {
     res.sendStatus(403);
     return;
   }

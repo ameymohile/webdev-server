@@ -3,6 +3,7 @@ import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
 import session from "express-session";
+import MongoStore from "connect-mongo";
 import UserRoutes from "./Kambaz/Users/routes";
 import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
@@ -27,6 +28,9 @@ const sessionOptions = {
   secret: process.env.SESSION_SECRET || "kambaz",
   resave: false,
   saveUninitialized: false,
+  // keep sessions in mongo so a server restart (render sleeps when idle)
+  // doesn't sign everyone out
+  store: MongoStore.create({ mongoUrl: CONNECTION_STRING }),
 };
 if (process.env.SERVER_ENV !== "development") {
   sessionOptions.proxy = true;

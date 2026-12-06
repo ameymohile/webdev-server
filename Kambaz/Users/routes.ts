@@ -1,6 +1,19 @@
 import UsersDao from "./dao";
 export default function UserRoutes(app) {
   const dao = UsersDao();
+  // managing other people's accounts is for admins only
+  const isAdmin = (req, res) => {
+    const currentUser = req.session["currentUser"];
+    if (!currentUser) {
+      res.sendStatus(401);
+      return false;
+    }
+    if (currentUser.role !== "ADMIN") {
+      res.sendStatus(403);
+      return false;
+    }
+    return true;
+  };
   const signup = async (req, res) => {
     const existing = await dao.findUserByUsername(req.body.username);
     if (existing) {
@@ -36,8 +49,10 @@ export default function UserRoutes(app) {
   const updateUser = async (req, res) => {
     const { userId } = req.params;
     const userUpdates = req.body;
-    await dao.updateUser(userId, userUpdates);
     const currentUser = req.session["currentUser"];
+    // you can update yourself, only an admin can update someone else
+    if (currentUser?._id !== userId && !isAdmin(req, res)) return;
+    await dao.updateUser(userId, userUpdates);
     if (currentUser && currentUser._id === userId) {
       req.session["currentUser"] = {
         ...currentUser, ...userUpdates };
@@ -46,6 +61,7 @@ export default function UserRoutes(app) {
     res.json(req.session["currentUser"]);
   };
   const findAllUsers = async (req, res) => {
+    if (!isAdmin(req, res)) return;
     const { role, name } = req.query;
     if (role) {
       const users = await dao.findUsersByRole(role);
@@ -65,10 +81,12 @@ export default function UserRoutes(app) {
     res.json(user);
   };
   const deleteUser = async (req, res) => {
+    if (!isAdmin(req, res)) return;
     const status = await dao.deleteUser(req.params.userId);
     res.json(status);
   };
   const createUser = async (req, res) => {
+    if (!isAdmin(req, res)) return;
     const user = await dao.createUser(req.body);
     res.json(user);
   };

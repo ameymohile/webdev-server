@@ -3,7 +3,7 @@
 This Node.js and Express API supports Kambaz courses and quizzes. It uses MongoDB through Mongoose to store quizzes and student attempts.
 
 - [Frontend repository and setup](https://github.com/ameymohile/webdev-client/tree/project)
-- [Project backend deployment placeholder](https://webdev-server-ch6-ksvm.onrender.com)
+- [Project backend](https://webdev-server-project-7wks.onrender.com)
 - [Design and user guide](https://github.com/ameymohile/webdev-client/blob/project/DESIGN-AND-USER-GUIDE.md)
 
 ## Run locally

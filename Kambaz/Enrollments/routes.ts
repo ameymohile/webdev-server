@@ -3,13 +3,18 @@ export default function EnrollmentRoutes(app) {
   const dao = EnrollmentsDao();
   const userIdFor = (req, res) => {
     const { uid } = req.params;
-    if (uid !== "current") return uid;
     const currentUser = req.session["currentUser"];
     if (!currentUser) {
       res.sendStatus(401);
       return null;
     }
-    return currentUser._id;
+    if (uid === "current" || uid === currentUser._id) return currentUser._id;
+    // only staff can look at or change someone else's enrollments
+    if (currentUser.role === "STUDENT") {
+      res.sendStatus(403);
+      return null;
+    }
+    return uid;
   };
   const findEnrollmentsForUser = async (req, res) => {
     const userId = userIdFor(req, res);

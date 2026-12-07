@@ -8,6 +8,7 @@ const assignmentSchema = new mongoose.Schema({
   // dates stay strings so the editor date inputs keep working
   due: String,
   available: String,
+  until: String,
 },
 { collection: "assignments" });
 export default assignmentSchema;

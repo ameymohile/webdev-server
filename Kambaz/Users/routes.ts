@@ -1,6 +1,8 @@
 import UsersDao from "./dao";
+import EnrollmentsDao from "../Enrollments/dao";
 export default function UserRoutes(app) {
   const dao = UsersDao();
+  const enrollmentsDao = EnrollmentsDao();
   const signup = async (req, res) => {
     const existing = await dao.findUserByUsername(req.body.username);
     if (existing) {
@@ -65,6 +67,8 @@ export default function UserRoutes(app) {
     res.json(user);
   };
   const deleteUser = async (req, res) => {
+    // drop their enrollments too or People ends up with a missing user
+    await enrollmentsDao.unenrollUserFromAllCourses(req.params.userId);
     const status = await dao.deleteUser(req.params.userId);
     res.json(status);
   };
